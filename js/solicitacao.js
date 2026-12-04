@@ -56,14 +56,17 @@ formulario.addEventListener("submit", function (evento) {
 function banhotosa(){
   var input = document.getElementById("banho-tosa");
   if (input.value === "0") input.value = "1";
+  input.focus();
 }
 function consulta(){
   var input = document.getElementById("consulta");
   if (input.value === "0") input.value = "1";
+  input.focus();
 }
 function vacina(){
   var input = document.getElementById("vacina");
   if (input.value === "0") input.value = "1";
+  input.focus();
 }
 
 // Ao focar no campo caso o valor seja 0 apaga o 0, e caso tirar o focus e ter nada no campo coloca 0 no campo.
