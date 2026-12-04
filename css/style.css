@@ -1,0 +1,306 @@
+/* Paleta de cores */
+/* Parte 1: personalize as cores aqui. As variáveis são usadas em diferentes partes da página. */
+:root {
+  --fundo: #ffffff;
+  --texto: #282b25;
+  --principal: #495bad;
+  --botao: #38457c;
+  --hover1: #5060a8;
+  --hover2: #dadada;
+  --sobre-principal: #ffffff;
+  --borda: #167bb6;
+  --fundo-suave: #f3f4ef;
+  --sombra: #0000003a;
+}
+
+/* Estilos gerais */
+* {
+  box-sizing: border-box;
+}
+
+body {  
+  margin: 0;
+  background: var(--fundo);
+  color: var(--texto);
+  font: 1rem/1.55 Arial, sans-serif;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.container {
+  width: min(100% - 2rem, 1040px);
+  margin-inline: auto;
+}
+
+/* Cabeçalho e navegação */
+.topo {
+  border-bottom: 1px solid var(--borda);
+}
+
+.barra {
+  min-height: 64px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .65rem 2rem;
+  padding-block: .65rem;
+}
+
+#logo{
+  height: 32px;
+}
+
+.marca {
+  color: var(--texto);
+  text-decoration: none;
+  font-size: 1.25rem;
+  font-weight: bold;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 5xp;
+}
+
+nav a {
+  color: var(--principal);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+
+nav a:hover{
+  color: var(--hover1);
+  border-bottom: 1px solid var(--hover1);
+}
+
+/* Banner */
+.chamada {
+  padding: clamp(3rem, 8vw, 6rem) 0;
+  background: var(--principal);
+  color: var(--sobre-principal);
+  text-align: center;
+}
+
+.chamada h1 {
+  font-size: clamp(2rem, 5vw, 3.7rem);
+  line-height: 1.12;
+  margin: 0;
+}
+
+.chamada p {
+  font-size: 1.12rem;
+  margin: 1rem 0 1.5rem;
+}
+
+/* Estilo compartilhado pelos links e botões de ação. */
+.botao {
+  display: inline-block;
+  padding: .55rem .9rem;
+  background: var(--botao);
+  color: var(--sobre-principal);
+  border: 1px solid var(--botao);
+  border-radius: 4px;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  text-align: center;
+}
+.botao:hover {
+  background: var(--hover2)
+}
+
+
+.botao:not(.botao-chamada, .secundario):hover{
+  background: var(--hover1);
+}
+
+.botao-chamada, .secundario {
+  color: var(--principal);
+  background: var(--fundo);
+}
+
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 3px solid #a36517;
+  outline-offset: 3px;
+}
+
+/* Apresentação da oficina */
+.apresentacao {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 2rem;
+  margin-top: 2.5rem;
+  border: 2px solid var(--borda);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.apresentacao img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.secao {
+  margin-top: 2.5rem;
+}
+
+section:not(#petshop) h2, h3 {
+  line-height: 1.2;
+  margin-top: 0;
+  text-align: center;
+  font-family: "Verdana", Tahoma, Arial, sans-serif;
+}
+
+article h3{
+  color: var(--sobre-principal);
+  background-color: var(--principal);
+  width: 50rem;
+  margin: -1rem -1rem 0rem -1rem;
+  padding: 1rem 1rem 0.5rem 1rem;
+  text-align: center;
+}
+
+/* Catálogo de serviços */
+.catalogo {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.catalogo article {
+  border-top-right-radius: 15px;
+  border-bottom-left-radius: 15px;
+  border: 1px solid var(--borda);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  align-items: center;
+  overflow: hidden;
+  box-shadow: 5px 5px 4px var(--sombra);
+}
+
+.catalogo strong {
+  margin-top: auto;
+  margin-bottom: .75rem;
+}
+
+/* Formulário e confirmação */
+#pedido {
+  padding-bottom: 2.5rem;
+}
+
+/* O formulário e a confirmação compartilham borda e espaçamento. */
+form, #confirmacao {
+  padding: 1rem;
+  border: 1px solid var(--borda);
+}
+
+.dados, .quantidades {
+  display: grid;
+  gap: .75rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.quantidades {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+label {
+  display: block;
+  font-weight: bold;
+}
+
+input, textarea {
+  display: block;
+  width: 100%;
+  margin-top: .25rem;
+  padding: .45rem;
+  border: 1px solid #747971;
+  border-radius: 3px;
+  font: inherit;
+  color: inherit;
+}
+
+input:focus-visible, textarea:focus-visible {
+  outline: 2px dashed var(--borda);
+}
+
+fieldset {
+  min-width: 0;
+  border: 1px solid var(--borda);
+  margin: 1rem 0;
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem;
+  margin-top: 1rem;
+}
+
+#previa {
+  white-space: pre-line;
+}
+
+#mensagem {
+  color: #87271e;
+}
+
+#previa:empty, #mensagem:empty {
+  margin: 0;
+}
+
+/* Rodapé */
+footer {
+  padding-block: 1rem;
+  background: var(--fundo-suave);
+}
+
+footer p{
+  margin: 0px;
+  text-align: center;
+}
+
+footer a{
+  color: var(--principal);
+  text-decoration: none;
+}
+
+footer a:hover{
+  color: var(--texto);
+  border-bottom: 1px solid var(--texto);
+}
+
+/* Ajustes para telas menores */
+@media (max-width: 700px) {
+  .apresentacao, .catalogo {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Em telas estreitas, os campos passam a ocupar uma coluna. */
+@media (max-width: 577px) {
+  .dados, .quantidades {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 577px) {
+  .acoes {
+    flex-direction: column;
+  }
+  .acoes .botao {
+    width: 100%;
+  }
+}
