@@ -77,7 +77,7 @@
       <!-- Parte 2: estes campos fornecem os dados da confirmação. Inclua um campo para o novo serviço. -->
       <form id="formulario" >
         <div class="dados">
-          <label>Nome <input id="nome" required></label>
+          <label>Nome <input id="nome" pattern=".*\S.*" required></label>
           <label>E-mail <input id="email" type="email" required></label>
         </div>
         <fieldset>

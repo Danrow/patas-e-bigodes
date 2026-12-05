@@ -55,32 +55,38 @@ document.getElementById("calcular").addEventListener("click", function () {
 formulario.addEventListener("submit", function (evento) {
   evento.preventDefault();
 
-  formulario.hidden = true;
-  confirmacao.hidden = false;
-  nota.hidden = false;
-
   const orcamento = montarOrcamento();
-
   const itensEl = document.getElementById("itens");
+  mensagem.textContent = "";
 
-  cliente.textContent = "Nome: " + document.getElementById("nome").value + " | e-mail: "+ document.getElementById("email").value;
-  
-  itensEl.innerHTML = ""; // limpa antes (caso volte a editar e revise de novo)
-  for (const item of orcamento.itens) { // cria as linha da tabela e as preenche com os serviços
-    const li = document.createElement("li");
-    li.textContent = item;
-    itensEl.appendChild(li);
+  if (orcamento.erro){ // Garante que pelo menos um serviço foi escolhido.
+    mensagem.textContent = orcamento.erro;
+    return;
   }
+  else{
+    formulario.hidden = true;
+    confirmacao.hidden = false;
+    nota.hidden = false;
 
-  total.textContent = "Total: " + emReais(orcamento.total);
+    cliente.textContent = "Nome: " + document.getElementById("nome").value + " | e-mail: "+ document.getElementById("email").value;
+    
+    itensEl.innerHTML = ""; // limpa antes (caso volte a editar e revise de novo)
+    for (const item of orcamento.itens) { // cria as linha da tabela e as preenche com os serviços
+      const li = document.createElement("li");
+      li.textContent = item;
+      itensEl.appendChild(li);
+    }
 
-  if (document.getElementById("observacoes").value === ""){
-    nota.textContent = "";
-    nota.hidden = true;
-  } else {
-    nota.textContent = "Observações:\n" + document.getElementById("observacoes").value;
+    total.textContent = "Total: " + emReais(orcamento.total);
+
+    if (document.getElementById("observacoes").value.trim() === ""){
+      nota.textContent = "";
+      nota.hidden = true;
+    } else {
+      nota.textContent = "Observações:\n" + document.getElementById("observacoes").value;
+    }
+    previa.textContent = ""
   }
-  previa.textContent = ""
 });
 
 document.getElementById("editar").addEventListener("click", function () {
