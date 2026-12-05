@@ -8,6 +8,10 @@ const servicos = [
 
 const formulario = document.getElementById("formulario");
 const mensagem = document.getElementById("mensagem");
+const cliente = document.getElementById("cliente");
+const total = document.getElementById("total");
+const nota = document.getElementById("nota");
+const confirmacao = document.getElementById("confirmacao");
 
 // Formata um valor em reais para a tela. O cálculo continua usando números.
 function emReais(valor) {
