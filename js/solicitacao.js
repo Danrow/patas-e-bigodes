@@ -2,7 +2,8 @@
 const servicos = [
   { campo: "banho-tosa", nome: "Banho e Tosa", preco: 60 },
   { campo: "consulta", nome: "Consulta veterinária", preco: 25 },
-  { campo: "vacina", nome: "Plano de vacinas", preco: 45 }
+  { campo: "vacina", nome: "Plano de vacinas", preco: 45 },
+  { campo: "unhas", nome: "Corte de unhas", preco: 20 }
 ];
 
 const formulario = document.getElementById("formulario");
@@ -49,8 +50,42 @@ document.getElementById("calcular").addEventListener("click", function () {
 // Parte 2: trate o clique em Revisar. Confira os dados atuais antes de mostrar a confirmação.
 formulario.addEventListener("submit", function (evento) {
   evento.preventDefault();
-  // Complete a validação e mostre a confirmação com os dados atuais.
+
+  formulario.hidden = true;
+  confirmacao.hidden = false;
+  nota.hidden = false;
+
+  const orcamento = montarOrcamento();
+
+  const itensEl = document.getElementById("itens");
+
+  cliente.textContent = "Nome: " + document.getElementById("nome").value + " | e-mail: "+ document.getElementById("email").value;
+  
+  itensEl.innerHTML = ""; // limpa antes (caso volte a editar e revise de novo)
+  for (const item of orcamento.itens) { // cria as linha da tabela e as preenche com os serviços
+    const li = document.createElement("li");
+    li.textContent = item;
+    itensEl.appendChild(li);
+  }
+
+  total.textContent = "Total: " + emReais(orcamento.total);
+
+  if (document.getElementById("observacoes").value === ""){
+    nota.textContent = "";
+    nota.hidden = true;
+  } else {
+    nota.textContent = "Observações:\n" + document.getElementById("observacoes").value;
+  }
+  previa.textContent = ""
 });
+
+document.getElementById("editar").addEventListener("click", function () {
+  formulario.hidden = false;
+  confirmacao.hidden = true;
+  nota.hidden = true;
+});
+
+
 
 // Ao clicar botão solicitar adiciona 1 a quantidade caso o valor do campo seja 0.
 function banhotosa(){
@@ -65,6 +100,11 @@ function consulta(){
 }
 function vacina(){
   var input = document.getElementById("vacina");
+  if (input.value === "0") input.value = "1";
+  input.focus();
+}
+function unhas(){
+  var input = document.getElementById("unhas");
   if (input.value === "0") input.value = "1";
   input.focus();
 }
@@ -88,8 +128,15 @@ document.getElementById("vacina").addEventListener("focus", function() {
 document.getElementById("vacina").addEventListener("blur", function() {
     if (this.value === "") this.value = "0";
 });
+document.getElementById("unhas").addEventListener("focus", function() {
+    if (this.value === "0") this.value = "";
+});
+document.getElementById("unhas").addEventListener("blur", function() {
+    if (this.value === "") this.value = "0";
+});
 
 // Parte 1: observe como cada link do catálogo identifica um campo do formulário.
 // Ligue os links do catálogo aos campos de quantidade.
 // Parte 2: ao voltar, o formulário precisa conservar o que o cliente preencheu.
 // Implemente o retorno para edição sem apagar os valores do formulário.
+

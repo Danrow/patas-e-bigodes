@@ -9,7 +9,7 @@
   --hover2: #dadada;
   --sobre-principal: #ffffff;
   --borda: #167bb6;
-  --fundo-suave: #f3f4ef;
+  --fundo-suave: #e6e7e1;
   --sombra: #0000003a;
 }
 
@@ -204,6 +204,33 @@ article h3{
 form, #confirmacao {
   padding: 1rem;
   border: 1px solid var(--borda);
+  border-radius: 25px;
+  box-shadow: 5px 5px 4px var(--sombra);
+}
+
+#revisao {
+  overflow-wrap: break-word;
+  margin: 15px -1rem 15px -1rem;
+  padding: 0px 1rem 5px 1rem;
+  background-color: var(--fundo-suave);
+  border-top: 3px double var(--borda) ;
+  border-bottom: 3px double var(--borda) ;
+}
+
+#total{
+  margin: 0px -1rem 0px -1rem;
+  padding: 2px 1rem 2px 1rem;
+  background-color: var(--sombra);
+}
+
+#cliente{
+  margin: 0px -1rem 0px -1rem;
+  padding: 2px 1rem 2px 1rem;
+  background-color: var(--sombra);
+}
+
+#nota{
+  margin-bottom: 0px;
 }
 
 .dados, .quantidades {
@@ -251,6 +278,11 @@ fieldset {
 
 #previa {
   white-space: pre-line;
+}
+
+#nota {
+  white-space: pre-line;
+  overflow-wrap: break-word;
 }
 
 #mensagem {

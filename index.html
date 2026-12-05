@@ -63,13 +63,19 @@
           <strong>R$ 45,00</strong>
           <button onclick="vacina()" class="botao" href="#pedido" data-campo="vacina">Solicitar plano de vacinas</button>
         </article>
+        <article>
+          <h3>Corte de unhas</h3>
+          <p>Remoção e lixamento das unhas.</p>
+          <strong>R$ 20,00</strong>
+          <button onclick="unhas()" class="botao" data-campo="unhas">Solicitar corte de unhas</button>
+        </article>
       </div>
     </section>
 
     <section id="pedido" class="container secao">
       <h2>Solicitação de orçamento</h2>
       <!-- Parte 2: estes campos fornecem os dados da confirmação. Inclua um campo para o novo serviço. -->
-      <form id="formulario">
+      <form id="formulario" >
         <div class="dados">
           <label>Nome <input id="nome" required></label>
           <label>E-mail <input id="email" type="email" required></label>
@@ -80,12 +86,13 @@
             <label>Banho e tosa <input id="banho-tosa" type="number" min="0" step="1" value="0"></label>
             <label>Consulta veterinária <input id="consulta" type="number" min="0" step="1" value="0"></label>
             <label>Plano de vacinas <input id="vacina" type="number" min="0" step="1" value="0"></label>
+            <label>Corte de unhas <input id="unhas" type="number" min="0" step="1" value="0"></label>
           </div>
         </fieldset>
         <label>Observações (opcional) <textarea id="observacoes" rows="3"></textarea></label>
         <div class="acoes">
           <button class="botao secundario" id="calcular" type="button">Calcular orçamento</button>
-          <button class="botao" type="submit">Revisar solicitação</button>
+          <button id="revisar" class="botao" type="submit">Revisar solicitação</button>
         </div>
         <p id="previa" role="status"></p>
         <p id="mensagem" role="alert"></p>
@@ -94,10 +101,12 @@
       <!-- Parte 2: use este bloco para mostrar a confirmação e permitir voltar para editar. -->
       <div id="confirmacao" hidden>
         <h3 id="titulo-confirmacao" tabindex="-1">Confira sua solicitação</h3>
-        <p id="cliente"></p>
-        <ul id="itens"></ul>
-        <p id="total"></p>
-        <p id="nota" hidden></p>
+          <div id="revisao">
+          <p id="cliente"></p>
+          <ul id="itens"></ul>
+          <p id="total"></p>
+          <p id="nota" hidden></p>
+          </div>
         <button class="botao secundario" id="editar" type="button">Voltar para editar</button>
       </div>
     </section>
